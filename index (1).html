@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Maryam's personal portfolio — science student, Python developer in progress, and CIT learner at Bano Qabil Center.">
+  <meta name="theme-color" content="#101326">
+  <title>Maryam | Student · Science · Technology</title>
+  <style>
+    :root {
+      --bg: #0d1020;
+      --bg-soft: #12172b;
+      --panel: rgba(23, 29, 52, .82);
+      --panel-strong: #191f38;
+      --text: #f5f6ff;
+      --muted: #aeb6ce;
+      --soft: #d9def0;
+      --purple: #a397ff;
+      --mint: #68e0ce;
+      --line: rgba(222, 228, 255, .12);
+      --shadow: 0 24px 70px rgba(0, 0, 0, .28);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 82% 5%, rgba(130, 111, 255, .19), transparent 34rem),
+        radial-gradient(ellipse at 0% 48%, rgba(68, 212, 191, .09), transparent 30rem),
+        var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 3px solid var(--mint); outline-offset: 4px; border-radius: 8px; }
+    .container { width: min(1120px, calc(100% - 44px)); margin-inline: auto; }
+    .site-header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(13, 16, 32, .82);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(18px);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-size: 1.35rem; font-weight: 850; letter-spacing: -.06em; }
+    .brand span { color: var(--mint); }
+    .nav-links { display: flex; align-items: center; gap: 27px; color: var(--muted); font-size: .91rem; }
+    .nav-links a { transition: color .2s ease; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta { color: var(--text) !important; border: 1px solid var(--line); border-radius: 999px; padding: 8px 15px; }
+    .hero { display: grid; grid-template-columns: 1.25fr .75fr; align-items: center; gap: 64px; padding-block: 94px 100px; min-height: 650px; }
+    .eyebrow { color: var(--mint); text-transform: uppercase; letter-spacing: .18em; font-size: .75rem; font-weight: 800; }
+    h1 { font-size: clamp(3.4rem, 7vw, 6.4rem); line-height: .98; letter-spacing: -.075em; margin: 18px 0 22px; }
+    h1 span { color: var(--purple); }
+    .hero-copy { color: var(--muted); max-width: 650px; font-size: 1.12rem; }
+    .hero-copy strong { color: var(--soft); font-weight: 650; }
+    .button-row { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+    .button { display: inline-flex; justify-content: center; align-items: center; padding: 12px 19px; border-radius: 12px; font-weight: 750; font-size: .93rem; border: 1px solid var(--line); transition: transform .2s, filter .2s, background .2s; }
+    .button:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .button-primary { background: linear-gradient(120deg, #8272f5, #a092ff); border-color: transparent; color: white; box-shadow: 0 10px 28px rgba(130, 114, 245, .23); }
+    .button-quiet { background: rgba(255,255,255,.045); }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 17px; margin-top: 32px; color: var(--muted); font-size: .86rem; }
+    .hero-meta span::before { content: "✦"; color: var(--mint); margin-right: 8px; }
+    .identity-card {
+      position: relative; overflow: hidden; padding: 30px;
+      border: 1px solid var(--line); border-radius: 28px;
+      background: linear-gradient(145deg, rgba(139, 124, 255, .18), rgba(104, 224, 206, .07)), var(--panel);
+      box-shadow: var(--shadow);
+    }
+    .identity-card::before { content: ""; position: absolute; width: 190px; height: 190px; border-radius: 50%; background: rgba(163,151,255,.12); filter: blur(5px); top: -90px; right: -80px; }
+    .avatar { width: 112px; height: 112px; display: grid; place-items: center; margin-bottom: 22px; border-radius: 30px; background: linear-gradient(135deg, #8d7cff, #5edacb); color: white; font-size: 3.4rem; font-weight: 900; box-shadow: 0 14px 36px rgba(130,114,245,.25); }
+    .identity-card h2 { margin: 0; font-size: 1.65rem; letter-spacing: -.04em; }
+    .identity-card .role { color: var(--muted); margin: 4px 0 23px; }
+    .fact-list { border-top: 1px solid var(--line); padding-top: 17px; display: grid; gap: 13px; }
+    .fact { display: flex; gap: 12px; align-items: flex-start; color: var(--muted); font-size: .9rem; }
+    .fact-icon { width: 28px; flex: 0 0 28px; }
+    .fact strong { color: var(--soft); font-weight: 650; }
+    section { padding-block: 76px; }
+    .section-top { max-width: 700px; margin-bottom: 31px; }
+    .section-top h2 { margin: 9px 0 10px; font-size: clamp(2.1rem, 4.5vw, 3.2rem); line-height: 1.1; letter-spacing: -.06em; }
+    .section-top p { color: var(--muted); margin: 0; }
+    .about-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 48px; align-items: start; }
+    .about-statement { padding: 26px; border-left: 2px solid var(--mint); background: linear-gradient(90deg, rgba(104,224,206,.07), transparent); color: var(--soft); font-size: 1.15rem; border-radius: 0 16px 16px 0; }
+    .about-text { color: var(--muted); }
+    .about-text p:first-child { margin-top: 0; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card { padding: 25px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); transition: transform .2s, border-color .2s; }
+    .card:hover { transform: translateY(-4px); border-color: rgba(163,151,255,.45); }
+    .card-icon { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 14px; background: rgba(163,151,255,.13); font-size: 1.35rem; }
+    .card h3 { margin: 16px 0 7px; font-size: 1.1rem; }
+    .card p { margin: 0; color: var(--muted); font-size: .93rem; }
+    .learning-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .learning-panel { padding: 27px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--panel); }
+    .learning-panel h3 { margin: 0 0 18px; font-size: 1.2rem; }
+    .path-item { display: grid; grid-template-columns: 36px 1fr; gap: 13px; padding: 14px 0; border-top: 1px solid var(--line); }
+    .path-number { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 10px; color: var(--mint); background: rgba(104,224,206,.1); font-size: .85rem; font-weight: 800; }
+    .path-item strong { display: block; color: var(--soft); font-size: .96rem; }
+    .path-item span { display: block; color: var(--muted); font-size: .88rem; margin-top: 3px; }
+    .skill-groups { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .skill-group { padding: 24px; border: 1px solid var(--line); border-radius: 18px; background: rgba(23,29,52,.64); }
+    .skill-group h3 { margin: 0 0 14px; font-size: 1.05rem; }
+    .pills { display: flex; flex-wrap: wrap; gap: 9px; }
+    .pill { padding: 7px 11px; border: 1px solid var(--line); border-radius: 999px; color: var(--soft); background: rgba(255,255,255,.035); font-size: .84rem; }
+    .lifestyle { display: grid; grid-template-columns: 1.1fr .9fr; gap: 22px; }
+    .lifestyle-main { padding: 30px; border-radius: var(--radius); background: linear-gradient(145deg, rgba(139,124,255,.17), rgba(104,224,206,.06)), var(--panel); border: 1px solid var(--line); }
+    .lifestyle-main h3 { font-size: 1.45rem; margin: 0 0 12px; letter-spacing: -.035em; }
+    .lifestyle-main p { color: var(--muted); margin: 0; }
+    .values-list { display: grid; gap: 12px; }
+    .value { padding: 17px 19px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+    .value strong { display: block; color: var(--soft); font-size: .95rem; }
+    .value span { color: var(--muted); font-size: .87rem; }
+    .contact-box { padding: 38px; border: 1px solid var(--line); border-radius: 26px; background: linear-gradient(115deg, rgba(139,124,255,.18), rgba(104,224,206,.08)); }
+    .contact-box h2 { margin: 9px 0; font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -.055em; }
+    .contact-box p { max-width: 650px; color: var(--muted); }
+    footer { margin-top: 70px; padding: 26px 0 36px; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
+    .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    @media (max-width: 850px) {
+      .hero { grid-template-columns: 1fr .8fr; gap: 28px; }
+      .cards { grid-template-columns: 1fr 1fr; }
+      .about-grid, .lifestyle { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 650px) {
+      .container { width: min(100% - 30px, 1120px); }
+      .nav { min-height: 68px; }
+      .nav-links { gap: 14px; font-size: .8rem; }
+      .nav-links a:nth-child(2), .nav-links a:nth-child(3) { display: none; }
+      .hero { grid-template-columns: 1fr; padding-block: 66px 70px; }
+      .identity-card { max-width: 440px; }
+      section { padding-block: 56px; }
+      .cards, .learning-layout, .skill-groups { grid-template-columns: 1fr; }
+      .contact-box { padding: 26px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main navigation">
+      <a class="brand" href="#home">maryam<span>.</span></a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#journey">Journey</a>
+        <a href="#skills">Skills</a>
+        <a href="#lifestyle">Lifestyle</a>
+        <a class="nav-cta" href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="container hero" id="home">
+      <div>
+        <div class="eyebrow">Science · Technology · Growth</div>
+        <h1>Hello, I'm<br><span>Maryam.</span></h1>
+        <p class="hero-copy">
+          I'm a <strong>science student, Python developer in progress, and CIT learner</strong>.
+          I'm balancing my school studies with technology education at Bano Qabil Center,
+          building knowledge in science, computers, and programming step by step.
+        </p>
+        <div class="button-row">
+          <a class="button button-primary" href="#about">Explore my profile</a>
+          <a class="button button-quiet" href="#contact">Get in touch</a>
+        </div>
+        <div class="hero-meta">
+          <span>Curious learner</span>
+          <span>Science-minded</span>
+          <span>Growing through code</span>
+        </div>
+      </div>
+
+      <aside class="identity-card" aria-label="Profile summary">
+        <div class="avatar" aria-hidden="true">M</div>
+        <h2>Maryam</h2>
+        <p class="role">Student | Python & CIT Learner</p>
+        <div class="fact-list">
+          <div class="fact"><span class="fact-icon">🔬</span><span><strong>Academic focus</strong><br>Science and school studies</span></div>
+          <div class="fact"><span class="fact-icon">💻</span><span><strong>Technology focus</strong><br>Computer Information Technology and programming</span></div>
+          <div class="fact"><span class="fact-icon">📚</span><span><strong>Learning at</strong><br>Bano Qabil Center</span></div>
+          <div class="fact"><span class="fact-icon">🌱</span><span><strong>Mindset</strong><br>Learning, practicing, improving</span></div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="container" id="about">
+      <div class="about-grid">
+        <div class="section-top">
+          <div class="eyebrow">About me</div>
+          <h2>One student, many interests, one learning journey.</h2>
+          <div class="about-statement">I believe that every new concept learned and every problem solved is a step toward becoming better.</div>
+        </div>
+        <div class="about-text">
+          <p>My name is Maryam. I am a high school student with an interest in science, computers, and the possibilities of technology. Alongside my regular school education, I am learning Computer Information Technology (CIT) and developing my programming skills.</p>
+          <p>Python is an important part of my journey into coding. I am interested in understanding how programs work, how technology can solve everyday problems, and how an idea can become a working project.</p>
+          <p>Managing school responsibilities while learning new technical subjects gives me the opportunity to grow academically and personally. I am at the beginning of my professional journey, and I am excited to keep exploring, practicing, and improving.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" id="journey">
+      <div class="section-top">
+        <div class="eyebrow">My education & learning</div>
+        <h2>Building knowledge from the classroom to code.</h2>
+        <p>My current learning journey brings together academic study and practical technology skills.</p>
+      </div>
+      <div class="learning-layout">
+        <article class="learning-panel">
+          <h3>Academic learning</h3>
+          <div class="path-item">
+            <div class="path-number">01</div>
+            <div><strong>High school education</strong><span>Keeping up with school subjects, assignments, and exams.</span></div>
+          </div>
+          <div class="path-item">
+            <div class="path-number">02</div>
+            <div><strong>Science studies</strong><span>Exploring scientific concepts and developing a logical, questioning approach to learning.</span></div>
+          </div>
+        </article>
+        <article class="learning-panel">
+          <h3>Technology learning</h3>
+          <div class="path-item">
+            <div class="path-number">03</div>
+            <div><strong>CIT course — Bano Qabil Center</strong><span>Developing computer and digital technology knowledge through structured learning.</span></div>
+          </div>
+          <div class="path-item">
+            <div class="path-number">04</div>
+            <div><strong>Python programming</strong><span>Learning coding concepts, practicing logic, and working toward creating useful projects.</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="container" id="skills">
+      <div class="section-top">
+        <div class="eyebrow">Skills & strengths</div>
+        <h2>A growing toolkit.</h2>
+        <p>These are the areas I am learning and the strengths I am developing through my studies.</p>
+      </div>
+      <div class="skill-groups">
+        <article class="skill-group">
+          <h3>Technical interests</h3>
+          <div class="pills">
+            <span class="pill">Python programming</span>
+            <span class="pill">Computer skills</span>
+            <span class="pill">CIT learning</span>
+            <span class="pill">Digital technology</span>
+            <span class="pill">Web development basics</span>
+          </div>
+        </article>
+        <article class="skill-group">
+          <h3>Academic strengths</h3>
+          <div class="pills">
+            <span class="pill">Scientific thinking</span>
+            <span class="pill">Research & exploration</span>
+            <span class="pill">Logical reasoning</span>
+            <span class="pill">Problem solving</span>
+          </div>
+        </article>
+        <article class="skill-group">
+          <h3>Personal skills</h3>
+          <div class="pills">
+            <span class="pill">Time management</span>
+            <span class="pill">Adaptability</span>
+            <span class="pill">Self-improvement</span>
+            <span class="pill">Curiosity</span>
+            <span class="pill">Consistency</span>
+          </div>
+        </article>
+        <article class="skill-group">
+          <h3>What I'm developing</h3>
+          <div class="pills">
+            <span class="pill">Independent learning</span>
+            <span class="pill">Creative thinking</span>
+            <span class="pill">Technical confidence</span>
+            <span class="pill">Project building</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="container" id="lifestyle">
+      <div class="section-top">
+        <div class="eyebrow">My lifestyle</div>
+        <h2>Balancing study, skills, and personal growth.</h2>
+        <p>A little about the routine and mindset behind my learning journey.</p>
+      </div>
+      <div class="lifestyle">
+        <div class="lifestyle-main">
+          <h3>Making room for more learning.</h3>
+          <p>My student life is a balance between school responsibilities and my interest in technology. I work on my school studies while also making time for my CIT course and programming practice. I see learning as an ongoing process: understand a topic, practice it, ask questions, and keep improving. Science encourages me to explore how things work, while programming lets me experiment with turning ideas into instructions a computer can follow.</p>
+        </div>
+        <div class="values-list">
+          <div class="value"><strong>📖 Academic commitment</strong><span>Giving attention to school lessons, assignments, and learning goals.</span></div>
+          <div class="value"><strong>💡 Curiosity</strong><span>Exploring science, computers, and new ideas with an open mind.</span></div>
+          <div class="value"><strong>⌨️ Practical practice</strong><span>Building programming knowledge through regular learning and experimentation.</span></div>
+          <div class="value"><strong>🌿 Personal growth</strong><span>Developing patience, confidence, and the ability to manage different priorities.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" id="goals">
+      <div class="section-top">
+        <div class="eyebrow">Looking ahead</div>
+        <h2>My goals for the future.</h2>
+        <p>I am focused on building a strong foundation before taking on bigger challenges.</p>
+      </div>
+      <div class="cards">
+        <article class="card"><div class="card-icon">🐍</div><h3>Grow as a Python learner</h3><p>Strengthen my programming fundamentals and become more confident writing code.</p></article>
+        <article class="card"><div class="card-icon">🛠️</div><h3>Create real projects</h3><p>Use what I learn to build practical projects and add them to my portfolio.</p></article>
+        <article class="card"><div class="card-icon">🎓</div><h3>Keep progressing</h3><p>Continue my education, complete my learning goals, and explore future opportunities in technology.</p></article>
+      </div>
+    </section>
+
+    <section class="container" id="contact">
+      <div class="contact-box">
+        <div class="eyebrow">Contact</div>
+        <h2>Let's connect and learn together.</h2>
+        <p>I'd love to connect with fellow students, technology enthusiasts, and people who enjoy sharing ideas and learning new things.</p>
+        <!-- Update this email address and add your social links before publishing. -->
+        <a class="button button-primary" href="mailto:your.email@example.com">Email Maryam</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year">2026</span> Maryam. All rights reserved.</span>
+      <span>Designed with curiosity and a love of learning.</span>
+    </div>
+  </footer>
+</body>
+</html>
